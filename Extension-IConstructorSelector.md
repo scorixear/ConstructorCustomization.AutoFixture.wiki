@@ -1,5 +1,3 @@
-# Extension: IConstructorSelector
-
 Use this extension when your type has multiple constructors and you want full control over
 which one is used.
 

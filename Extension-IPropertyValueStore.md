@@ -1,5 +1,3 @@
-# Extension: IPropertyValueStore
-
 Use this extension when you need custom storage behavior for configured overrides.
 This is an advanced extension point; the built-in in-memory store handles all normal cases.
 

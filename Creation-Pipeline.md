@@ -1,5 +1,3 @@
-# Creation Pipeline: ConstructorCustomization to Final Value
-
 This page explains the full lifecycle from a new `ConstructorCustomization<T>` instance to the final constructor argument values that are used to create `T`.
 
 ## At a glance

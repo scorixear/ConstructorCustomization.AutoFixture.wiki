@@ -1,5 +1,3 @@
-# ConstructorCustomization.AutoFixture Wiki
-
 This wiki is focused on practical usage and extension patterns.
 
 ## Start here

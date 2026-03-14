@@ -1,5 +1,3 @@
-# Extension: IPropertyExpressionParser
-
 Use this extension when you want special rules for parsing `With(...)` and `Without(...)` expressions.
 This is an advanced extension point; the built-in parser handles all normal member expressions.
 

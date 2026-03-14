@@ -1,5 +1,3 @@
-# Extension: ISpecimenBuilderStrategy
-
 Use this extension for type-specific generation rules (for example immutable collections or
 custom wrappers). Register custom strategies inside the `Configure` override of your
 customization class using `UseStrategy`.

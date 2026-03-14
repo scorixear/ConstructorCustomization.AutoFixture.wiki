@@ -1,5 +1,3 @@
-# Extensions Overview
-
 The library is built around a subclass-first pattern and a set of small, optional extension
 points. Most real-world needs are covered by the first three tools below. Reach for deeper
 extension points only when a concrete test need appears.
@@ -22,7 +20,7 @@ public class OrderCustomization : ConstructorCustomization<Order, OrderCustomiza
 }
 ```
 
-### 1.1 Dependency-based defaults - `SetDependencyDefault` in `CreateInstance`
+#### 1.1 Dependency-based defaults - `SetDependencyDefault` in `CreateInstance`
 Override `CreateInstance` to declare defaults that are derived from other properties. Be aware of circular dependency issues.
 
 ```csharp

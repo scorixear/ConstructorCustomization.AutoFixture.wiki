@@ -1,5 +1,3 @@
-# Extension: IValueCreationService
-
 > **For most use cases, use plugins instead.**
 > Override `Configure` in your customization class and call `UseValueFor<T>(...)` or
 > `UsePlugin(...)`. See [Extension: IValueCreationPlugin](Extension-IValueCreationPlugin).

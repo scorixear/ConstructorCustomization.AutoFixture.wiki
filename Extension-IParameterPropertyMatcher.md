@@ -1,5 +1,3 @@
-# Extension: IParameterPropertyMatcher
-
 Use this extension when your constructor parameter names do not map directly to property names.
 This is an advanced extension point; the built-in case-insensitive matcher handles most cases.
 

@@ -1,5 +1,3 @@
-# Architecture Schema
-
 The package is organized using Hexagonal Architecture (Ports and Adapters), grouped by business capability.
 
 ## Capabilities

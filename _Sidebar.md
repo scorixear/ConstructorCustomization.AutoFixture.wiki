@@ -1,5 +1,3 @@
-## ConstructorCustomization.AutoFixture
-
 - [Home](Home)
 - [Getting Started](Getting-Started)
 - [Creation Pipeline](Creation-Pipeline)

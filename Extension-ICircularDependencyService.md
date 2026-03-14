@@ -1,4 +1,3 @@
-# Extension: ICircularDependencyService
 Use this extension to control how circular dependencies are handled during object creation.
 
 ## When to use it

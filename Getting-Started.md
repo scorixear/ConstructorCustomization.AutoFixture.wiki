@@ -1,5 +1,3 @@
-# Getting Started
-
 This guide shows the primary usage pattern for ConstructorCustomization.AutoFixture.
 
 ## Install

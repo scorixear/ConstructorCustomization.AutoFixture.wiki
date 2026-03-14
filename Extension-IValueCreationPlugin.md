@@ -1,5 +1,3 @@
-# Extension: IValueCreationPlugin
-
 Plugins control how specific types are created for constructor arguments that have no explicit
 `With` override. Register plugins inside the `Configure` override of your customization class.
 
