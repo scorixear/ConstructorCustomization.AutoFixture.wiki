@@ -13,7 +13,6 @@ public sealed class CircularDependencyService : ICircularDependencyService
 {
     public object? HandleCircularDependency(string propertyName, Func<IFixture, object?> valueFactory)
     {
-        // Provide a default value for circular dependencies, or return null to throw an exception.
         return null;
     }
 }
