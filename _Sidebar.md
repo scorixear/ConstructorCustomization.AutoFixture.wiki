@@ -9,6 +9,7 @@
 
 ## Extension Points
 
+- [ICircularDependencyService](Extension-ICircularDependencyService)
 - [IConstructorSelector](Extension-IConstructorSelector)
 - [IParameterPropertyMatcher](Extension-IParameterPropertyMatcher)
 - [IPropertyExpressionParser](Extension-IPropertyExpressionParser)

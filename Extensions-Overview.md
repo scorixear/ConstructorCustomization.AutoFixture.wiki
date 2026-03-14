@@ -22,6 +22,27 @@ public class OrderCustomization : ConstructorCustomization<Order, OrderCustomiza
 }
 ```
 
+### 1.1 Dependency-based defaults - `SetDependencyDefault` in `CreateInstance`
+Override `CreateInstance` to declare defaults that are derived from other properties. Be aware of circular dependency issues.
+
+```csharp
+public class OrderCustomization : ConstructorCustomization<Order, OrderCustomization>
+{
+    protected override Order CreateInstance(IFixture fixture)
+    {
+        SetDependencyDefault(x => x.TotalPrice, x => x.Items, items => items.Sum(i => i.Price));
+        return base.CreateInstance(fixture);
+    }
+}
+```
+
+Dependency properties are resolved at time of use.
+If the dependend property is resolved first, its value is used and passed to the provided factory.
+If the property is resolved first, the factory creates the dependend property value first.
+
+With default behaviour, circular dependencies will cause a `CircularDependencyException` to be thrown. To handle circular dependencies, consider implementing a custom `ICircularDependencyService` (see [Extension: ICircularDependencyService](Extension-ICircularDependencyService)).
+
+
 ### 2. Type-specific value factories — `UseValueFor` in `Configure`
 
 Control how specific argument types are created. Runs before built-in collection strategies
@@ -67,14 +88,15 @@ protected override void Configure()
 
 ## Secondary extension points
 
-| Extension                   | Where to hook in                                  | When to use                                       |
-| --------------------------- | ------------------------------------------------- | ------------------------------------------------- |
-| `ISpecimenBuilderStrategy`  | `UseStrategy(...)` in `Configure`                 | Custom collection shapes or value-object wrappers |
-| `IValueCreationService`     | `UseValueCreationService(...)` in `Configure`     | Replace the entire three-stage pipeline           |
-| `IConstructorSelector`      | `UseConstructorSelector(...)` in `Configure`      | Non-default constructor selection logic           |
-| `IParameterPropertyMatcher` | `UseParameterPropertyMatcher(...)` in `Configure` | Snake_case or other non-standard naming           |
-| `IPropertyExpressionParser` | `UsePropertyExpressionParser(...)` in `Configure` | Custom expression/member naming rules             |
-| `IPropertyValueStore`       | `UsePropertyValueStore(...)` in `Configure`       | Auditing, diagnostics, custom key normalization   |
+| Extension                    | Where to hook in                                   | When to use                                       |
+| ---------------------------- | -------------------------------------------------- | ------------------------------------------------- |
+| `ISpecimenBuilderStrategy`   | `UseStrategy(...)` in `Configure`                  | Custom collection shapes or value-object wrappers |
+| `IValueCreationService`      | `UseValueCreationService(...)` in `Configure`      | Replace the entire three-stage pipeline           |
+| `IConstructorSelector`       | `UseConstructorSelector(...)` in `Configure`       | Non-default constructor selection logic           |
+| `IParameterPropertyMatcher`  | `UseParameterPropertyMatcher(...)` in `Configure`  | Snake_case or other non-standard naming           |
+| `IPropertyExpressionParser`  | `UsePropertyExpressionParser(...)` in `Configure`  | Custom expression/member naming rules             |
+| `IPropertyValueStore`        | `UsePropertyValueStore(...)` in `Configure`        | Auditing, diagnostics, custom key normalization   |
+| `ICircularDependencyService` | `UseCircularDependencyService(...)` in `Configure` | Custom circular dependency handling               |
 
 ## Full example
 

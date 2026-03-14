@@ -13,12 +13,14 @@ This wiki is focused on practical usage and extension patterns.
 
 Each page covers one extension point only.
 
+- [Extension: ICircularDependencyService](Extension-ICircularDependencyService)
 - [Extension: IConstructorSelector](Extension-IConstructorSelector)
 - [Extension: IParameterPropertyMatcher](Extension-IParameterPropertyMatcher)
 - [Extension: IPropertyExpressionParser](Extension-IPropertyExpressionParser)
 - [Extension: IPropertyValueStore](Extension-IPropertyValueStore)
-- [Extension: IValueCreationService](Extension-IValueCreationService)
 - [Extension: ISpecimenBuilderStrategy](Extension-ISpecimenBuilderStrategy)
+- [Extension: IValueCreationPlugin](Extension-IValueCreationPlugin)
+- [Extension: IValueCreationService](Extension-IValueCreationService)
 
 ## Reading order
 
