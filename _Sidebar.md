@@ -9,7 +9,11 @@
 
 ## Extension Points
 
+- [IConstructorSelector](Extension-IConstructorSelector)
+- [IParameterPropertyMatcher](Extension-IParameterPropertyMatcher)
+- [IPropertyExpressionParser](Extension-IPropertyExpressionParser)
+- [IPropertyValueStore](Extension-IPropertyValueStore)
+- [ISpecimenBuilderStrategy](Extension-ISpecimenBuilderStrategy)
 - [IValueCreationPlugin](Extension-IValueCreationPlugin)
 - [IValueCreationService](Extension-IValueCreationService)
-- [ISpecimenBuilderStrategy](Extension-ISpecimenBuilderStrategy)
 
