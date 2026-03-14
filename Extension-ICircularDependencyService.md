@@ -25,14 +25,14 @@ public sealed class CircularDependencyServiceFactory : ICircularDependencyServic
 ```
 
 ## Wire it in
-Call `UseCircularDependencyService` inside your `Configure` override:
+Call `UseCircularDependencyServiceFactory` inside your `Configure` override:
 
 ```csharp
 public class MyCustomization : ConstructorCustomization<MyType, MyCustomization>
 {
     protected override void Configure()
     {
-        UseCircularDependencyService(new CircularDependencyServiceFactory());
+        UseCircularDependencyServiceFactory(new CircularDependencyServiceFactory());
     }
 }
 ```
