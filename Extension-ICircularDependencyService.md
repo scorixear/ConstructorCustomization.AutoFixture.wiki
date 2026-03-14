@@ -11,7 +11,7 @@ Use this extension to control how circular dependencies are handled during objec
 using ConstructorCustomization.AutoFixture.Customization.Application.Ports;
 public sealed class CircularDependencyService : ICircularDependencyService
 {
-    public object? HandleCircularDependency(Type targetType, string propertyName, IFixture fixture)
+    public object? HandleCircularDependency(string propertyName, Func<IFixture, object?> valueFactory)
     {
         // Provide a default value for circular dependencies, or return null to throw an exception.
         return null;
